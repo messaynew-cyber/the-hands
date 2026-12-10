@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080C">
+<meta name="description" content="Tobia — an AI agent that runs entirely on your phone. 142 compiled tools, 10 domains, zero servers.">
+<title>ጦቢያ · The Hands — 142 Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@300;400;500;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#07080C; --surface:#0E1017; --surface2:#141821;
+  --accent:#81D1F0; --amber:#FFB77D;
+  --text:#EAE9EF; --muted:#6B7280; --dim:#3A404D;
+  --hair:rgba(129,209,240,.16); --hair2:rgba(129,209,240,.08);
+  --eo:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{background:var(--ground);color:var(--text);font-family:'DM Sans',-apple-system,Roboto,sans-serif;
+  font-size:15px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--ground)}
+a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+  mix-blend-mode:overlay}
+.vig{position:fixed;inset:0;z-index:89;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,transparent 32%,rgba(7,8,12,.5) 78%,rgba(7,8,12,.94) 100%)}
+.hud{position:fixed;inset:0;z-index:80;pointer-events:none;font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;opacity:.72}
+.hud>div{position:absolute}
+.hud .tl{top:16px;left:18px}.hud .tr{top:16px;right:18px;color:var(--muted);text-align:right}
+.hud .bl{bottom:16px;left:18px;color:var(--muted)}.hud .br{bottom:16px;right:18px;text-align:right}
+.hud .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:#FF5D5D;
+  margin-right:5px;vertical-align:middle;animation:rec 1.6s steps(1) infinite}
+@keyframes rec{0%,49%{opacity:1}50%,100%{opacity:.15}}
+.hud .sep{opacity:.35;margin:0 6px}
+.scan{position:fixed;left:0;right:0;height:120px;z-index:88;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(129,209,240,.04),transparent);animation:scan 10s linear infinite}
+@keyframes scan{0%{top:-18%}100%{top:110%}}
+.prog{position:fixed;top:0;left:0;height:2px;z-index:95;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--amber));box-shadow:0 0 12px rgba(129,209,240,.7)}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;padding:0 22px}
+#pcv{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:block}
+.hero-txt{position:relative;z-index:3;text-align:center;pointer-events:none}
+.sigil{font-family:'Noto Sans Ethiopic',sans-serif;font-size:clamp(56px,17vw,112px);line-height:.95;
+  color:var(--accent);filter:drop-shadow(0 0 30px rgba(129,209,240,.5));display:block;margin-bottom:4px}
+.hero h1{font-family:'Cinzel',serif;font-weight:900;letter-spacing:.13em;
+  font-size:clamp(24px,7.6vw,46px);line-height:1.05}
+.hero h1 .am{color:var(--amber);font-family:'Noto Sans Ethiopic',sans-serif;letter-spacing:0}
+.kicker{margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:9.5px;
+  letter-spacing:.36em;color:var(--muted);text-transform:uppercase}
+.cue{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);z-index:4;
+  font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.32em;color:var(--muted);
+  text-align:center;text-transform:uppercase}
+.cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--accent),transparent);
+  margin:9px auto 0;animation:cue 2.2s var(--eo) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}
+  56%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.band{position:relative;z-index:5;padding:66px 20px 46px;border-top:1.5px solid var(--hair2);
+  border-bottom:1.5px solid var(--hair2);background:linear-gradient(180deg,rgba(129,209,240,.03),transparent 62%)}
+.band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:660px;margin:0 auto}
+.stat{text-align:center;padding:10px 3px}
+.stat b{display:block;font-family:'Cinzel',serif;font-weight:700;font-size:clamp(28px,9vw,42px);
+  color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.2em;
+  color:var(--muted);margin-top:8px;text-transform:uppercase}
+.stat .am{font-family:'Noto Sans Ethiopic',sans-serif;font-size:8px;opacity:.45;letter-spacing:0;margin-top:3px}
+.sechead{max-width:660px;margin:0 auto;padding:0 20px 24px;text-align:center}
+.sechead .n{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.32em;color:var(--dim)}
+.sechead h2{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(21px,6.2vw,30px);letter-spacing:.05em;margin:9px 0 0}
+.sechead p{color:var(--muted);font-size:13px;font-weight:300;margin-top:10px;max-width:38ch;margin-inline:auto}
+.wallwrap{position:relative;padding:46px 0 26px;overflow:hidden}
+.rows{position:relative;z-index:3}
+.row{display:flex;gap:9px;white-space:nowrap;padding:4px 0;will-change:transform}
+.row .tk{font-family:'JetBrains Mono',monospace;font-size:clamp(12px,3.9vw,16px);padding:7px 12px;
+  border-radius:7px;flex:0 0 auto;border:1px solid rgba(255,255,255,.05);background:var(--surface2);
+  color:#B4BFCD;transition:border-color .3s,color .3s,background .3s,box-shadow .3s}
+.row .tk.hot{color:var(--ground);background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 24px rgba(129,209,240,.48);font-weight:500}
+.wallwrap::before,.wallwrap::after{content:"";position:absolute;top:0;bottom:0;width:52px;z-index:4;pointer-events:none}
+.wallwrap::before{left:0;background:linear-gradient(90deg,var(--ground),transparent)}
+.wallwrap::after{right:0;background:linear-gradient(270deg,var(--ground),transparent)}
+</style>
+</head>
+<style>
+.spots{max-width:680px;margin:0 auto;padding:40px 20px 8px}
+.spot{position:relative;padding:24px 0;border-top:1.5px solid var(--hair2)}
+.spot:first-child{border-top:none}
+.spot .idx{position:absolute;right:0;top:20px;font-family:'Cinzel',serif;font-weight:900;
+  font-size:clamp(42px,13vw,68px);color:rgba(129,209,240,.07);line-height:1;letter-spacing:-.02em}
+.spot h3{font-family:'Cinzel',serif;font-weight:600;font-size:clamp(18px,5.2vw,24px);
+  letter-spacing:.12em;text-transform:uppercase;position:relative;z-index:2}
+.spot .am{font-family:'Noto Sans Ethiopic',sans-serif;color:var(--amber);font-size:12.5px;
+  opacity:.8;margin-top:4px;position:relative;z-index:2}
+.spot .desc{color:var(--muted);font-size:12.5px;font-weight:300;margin-top:8px;
+  max-width:34ch;position:relative;z-index:2}
+.spot .list{margin-top:14px;position:relative;z-index:2}
+.spot .item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.035)}
+.spot .item:last-child{border-bottom:none}
+.spot .item code{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);display:block}
+.spot .item p{font-size:11.5px;color:#8894A4;line-height:1.45;margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spot .count{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.16em;
+  color:var(--accent);opacity:.55;margin-top:12px;display:block}
+.spot .more{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);
+  letter-spacing:.12em;background:none;border:1.5px solid var(--hair2);border-radius:100px;
+  padding:7px 14px;margin-top:12px;cursor:pointer;transition:all .22s var(--eo)}
+.spot .more:active{transform:scale(.97);border-color:var(--hair)}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .5s var(--eo),transform .5s var(--eo)}
+.rev.on{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+  .rev{opacity:1;transform:none;transition:none;animation:revIn linear both;
+    animation-timeline:view();animation-range:entry 3% entry 40%}
+  @keyframes revIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+}
+.mani{max-width:620px;margin:0 auto;padding:64px 20px 36px;text-align:center}
+.mani p{font-family:'Cinzel',serif;font-weight:400;font-size:clamp(18px,5.1vw,26px);line-height:1.5}
+.mani .hl{color:var(--accent)}.mani .amb{color:var(--amber)}
+.mani .by{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.28em;
+  color:var(--dim);margin-top:24px;text-transform:uppercase}
+.end{position:relative;min-height:78svh;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:56px 20px;border-top:1.5px solid var(--hair2)}
+.end .glyph{font-family:'Noto Sans Ethiopic',sans-serif;font-size:clamp(84px,26vw,158px);
+  color:var(--accent);line-height:.9;filter:drop-shadow(0 0 46px rgba(129,209,240,.55));
+  animation:pulse2 4.5s ease-in-out infinite}
+@keyframes pulse2{0%,100%{opacity:.7;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+.end .word{font-family:'Cinzel',serif;font-weight:900;letter-spacing:.34em;
+  font-size:clamp(12px,4.1vw,18px);margin-top:20px}
+.end .fine{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.18em;
+  color:var(--muted);margin-top:18px;line-height:2.1}
+.end .fine i{color:var(--amber);font-style:normal}
+.end .btns{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap;justify-content:center}
+.end .btns a{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;
+  padding:12px 20px;border-radius:100px;border:1.5px solid var(--hair);text-transform:uppercase;
+  transition:all .22s var(--eo)}
+.end .btns a.pri{background:var(--accent);color:var(--ground);border-color:var(--accent);font-weight:700}
+.end .btns a:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rev{opacity:1!important;transform:none!important}.scan{display:none}
+}
+</style>
+<body>
+<div class="prog" id="prog"></div>
+<div class="grain"></div><div class="vig"></div><div class="scan"></div>
+<div class="hud">
+  <div class="tl"><span class="dot"></span>REC <span class="sep">|</span> TOBIA.OS</div>
+  <div class="tr" id="scene">SCENE 01</div>
+  <div class="bl">ADDIS ABABA <span class="sep">/</span> 9.03°N 38.74°E</div>
+  <div class="br" id="clock">00:00:00</div>
+</div>
+
+<section class="hero">
+  <canvas id="pcv"></canvas>
+  <div class="hero-txt">
+    <span class="sigil">ጦቢያ</span>
+    <h1>THE <span class="am">እጆች</span> HANDS</h1>
+    <div class="kicker">142 tools · 10 domains · one phone</div>
+  </div>
+  <div class="cue">Scroll to run<i></i></div>
+</section>
+
+<section class="band">
+  <div class="band-grid">
+    <div class="stat"><b data-num="142">0</b><span>COMPILED TOOLS</span><div class="am">መሣሪያዎች</div></div>
+    <div class="stat"><b data-num="10">0</b><span>DOMAINS</span><div class="am">ዘርፎች</div></div>
+    <div class="stat"><b data-num="0" data-prefix="$">$0</b><span>CLOUD BILL</span><div class="am">ወጪ</div></div>
+  </div>
+</section>
+
+<div class="wallwrap"><div class="rows" id="rows"></div></div>
+
+<div class="sechead">
+  <div class="n">SCENE 03 / ዘርፎች</div>
+  <h2>Ten Domains</h2>
+  <p>Every tool is a real action on a real machine. Names and descriptions pulled straight from the source.</p>
+</div>
+<div class="spots" id="spots"></div>
+
+<section class="mani">
+  <p>The cloud <span class="hl">rents</span> you intelligence.</p>
+  <p style="margin-top:12px">This one <span class="amb">owns</span> the workshop.</p>
+  <div class="by">ጦቢያ · ON-DEVICE · ADDIS ABABA</div>
+</section>
+
+<section class="end">
+  <div class="glyph">ጦ</div>
+  <div class="word">TOBIA</div>
+  <div class="fine"><i>142</i> COMPILED &nbsp;·&nbsp; <i>+3</i> DYNAMIC &nbsp;·&nbsp; <i>0</i> SERVERS<br>145 ACTIONS · ALL LOCAL</div>
+  <div class="btns">
+    <a class="pri" href="/tobia/#download">Download the APK</a>
+    <a href="/tobia/">Back to Tobia</a>
+  </div>
+</section>
+<script>
+"use strict";
+const P = {"groups": [{"en": "MIND", "am": "አእምሮ", "desc": "Reasoning, memory, continuity", "tools": [["recall", "Search memories by keyword (FTS5). For natural-language search by meaning, use memory_search with semantic=true."], ["memory_search", "Search memories by MEANING, not keywords. Uses Gemini embeddings + cosine similarity for semantic understanding. \"SOL trade\" finds \"Solana\", \"crypto\","], ["remember", "Store something important in long-term memory"], ["log_decision", "Store a DECISION RECORD (episodic memory): context, the choice made, the rationale, and alternatives considered. Call whenever a direction is settled "], ["write_memory", "Write to curated memory files. Layers: daily raw log, curated wisdom, handover."], ["read_memory_files", "Read curated memory files: handover, MEMORY.md, session digest, daily logs."], ["memory_files_status", "Show memory-file layer status: paths, file sizes, daily log count."], ["compact_context", "Manually compact the conversation to free context space."], ["context_status", "Check your context window usage. Shows total chars, system prompt size, conversation size, and how full the window is. Use before complex tasks to kno"], ["session_handover", "Show memory-file layer status: paths, file sizes, daily log count."], ["user_model", "USER MODEL — read the self-writing profile of the"], ["ambient", "AMBIENT — review your Today cards (volition pings:"]]}, {"en": "HANDS", "am": "እጆች", "desc": "Real actions on real hardware", "tools": [["run_python", "Execute Python code. PRIMARY: the rootfs worker daemon (CPython 3.14, out-of-process — modern syntax OK). Falls back to Chaquopy automatically. Use fo"], ["run_shell", "Execute a shell command LOCALLY on this device. Uses BusyBox (100+ tools: curl, grep, sed, awk, tar, wget, git) when available, falling back to Androi"], ["linux_run", "Execute a command in the on-device Termux Linux environment — native direct-exec, no proot. Full apt, git, python, node, and 5,000+ packages available"], ["linux_apt", "Install packages in the on-device Termux Linux environment via apt. Access 5,000+ pre-compiled ARM64 packages: git, python, nodejs, openjdk-17, kotlin"], ["linux_install", "Install the on-device Termux Linux environment (native direct-exec — no proot needed). Extracts rootfs from APK assets on first run (~30-60s one-time)"], ["linux_status", "Check the on-device Termux Linux environment status. Returns installed flag, rootfs path, and kernel info from uname."], ["linux_packages", "List packages installed inside the Termux container via apt. Returns count and top 50 packages."], ["runtime_status", "Check what embedded runtime components are available (Python via the rootfs worker daemon, SSH via native openssh/paramiko, /system/bin/sh shell). Not"], ["python_lane", "Report which Python interpreter run_python will use and what it can import."], ["python_lane_parity", "Run ONE deterministic probe on BOTH Python lanes and diff them."], ["ssh_exec", "Execute a command on a REMOTE server via SSH (Oracle VPS or DigitalOcean). Use for uptime, server checks, remote file ops, installs, renders. For LONG"], ["ssh_read_file", "Read a file from a REMOTE server in paged chunks via SSH."], ["mcp_connect", "Connect to an external MCP server and discover its tools."], ["mcp_list", "List connected MCP servers and their tools."], ["mcp_disconnect", "Disconnect from an MCP server."], ["mcp_remove", "Remove a persisted MCP server entirely (disconnect + forget)."]]}, {"en": "TOUCH", "am": "ንክኪ", "desc": "Drive the phone itself", "tools": [["autopilot_run", "PHONE AUTOPILOT — drive the phone to achieve a goal in an app."], ["autopilot_status", "Check if Phone Autopilot is available. Verifies accessibility service is active and permissions are granted. Use BEFORE attempting autopilot_run."], ["get_foreground", "Get the package name of the currently foreground app. Useful for context awareness."], ["long_press", "Perform a long-press at screen coordinates (or center). Uses the on-device accessibility service. Use for context menus."], ["open_overlay_settings", "Open the \"Display over other apps\" setting for Tobia. This permission is REQUIRED for"], ["read_accessibility_log", "Read the accessibility service diagnostic log. Shows every lifecycle event (onCreate, onBind, onServiceConnected, onDestroy, etc.) with timestamps. Us"], ["swipe_gesture", "Perform a swipe gesture on screen. Direction: up/down/left/right. Uses the on-device accessibility service."], ["system_action", "Perform a system navigation action: back, home, recents, notifications, quick_settings. Uses Accessibility Service."], ["tap_at", "Tap raw SCREEN COORDINATES via the accessibility gesture API. Use this when an element has"], ["tap_element", "Tap a UI element by its text label. Uses Accessibility Service. Example: tap_element text=\"Buy\" would tap a Buy button."], ["type_text", "Type text into the currently focused input field using Accessibility Service."], ["vibrate", "Vibrate the device for a specified duration"], ["toggle_flashlight", "Turn the phone flashlight on or off"], ["viewport_size", "Get the device screen size in pixels. Use when generating HTML/UI to ensure output fits the phone screen."], ["take_photo", "Open the camera app to take a photo. Opens the system camera directly — photo saves to gallery."]]}, {"en": "BUILD", "am": "ግንባታ", "desc": "Forge, patch, ship", "tools": [["create_tool", "Create a PERMANENT new tool at runtime. No APK rebuild. Write Python code using stdlib (json, urllib, os, re, time, base64). Set a \"result\" variable w"], ["clone_tool", "Fork any compiled tool into an editable Python dynamic tool. Generates a Python skeleton with the same parameters. Use when you need to modify or fix "], ["validate_tool", "Validate Python tool code before registering. Checks syntax and imports."], ["remove_dynamic_tool", "Remove a custom tool you created. The compiled version (if any) returns."], ["list_dynamic_tools", "List all runtime-created custom tools."], ["view_tool", "Inspect any tool — compiled or dynamic. Shows parameters, description, and source code (for dynamic tools). Use BEFORE modifying a tool to understand "], ["self_repair", "Hot-patch Python code WITHOUT rebuilding the APK. Use to fix bugs instantly. Action: list (discover files), read (view source), patch (apply fix), rel"], ["dart_patch", "Patch a compiled Dart tool and trigger APK rebuild. Writes the new Dart source, pushes to GitHub, and triggers CI — all in one call. The fixed APK wil"], ["export_tools", "Export ALL dynamic tools to /sdcard/Download for backup. Survives APK reinstalls. Call after creating important tools."], ["repair_tool", "Analyze a tool error and suggest fixes. Pass the tool name and error message. Returns source code context for the main model to diagnose."], ["repo_fetch", "Fetch a GitHub repository SNAPSHOT in one request"], ["repo_map", "REPO MAP — an outline of a whole codebase WITHOUT reading the"], ["skill_store", "SKILL STORE — package, browse, install and PUBLISH"], ["seed_source", "Seed the workspace source mirror. Extracts individual Dart and Python source files from the CI bundle into workspace/source/. Use when read_file canno"], ["load_skills", "Load agent skills from the skills directory (SKILL.md files). Use when you need to access domain expertise."], ["search_skills", "Search loaded skills by keyword or get full content of a specific skill by name"], ["import_adwa_context", "Import Adwa (OpenClaw agent) context into Tobia. Loads identity docs, memory, brain rules, and conversation continuity from an exported bundle. Use wh"]]}, {"en": "SENSES", "am": "ስሜት", "desc": "See, hear, locate", "tools": [["vision_analyze", "Look at an image and return structured JSON evidence — summary, full text transcription, chart axes."], ["generate_image", "Generate an image from a text prompt — FLUX.1-schnell, zero setup. Saves to workspace and returns a local URL."], ["search_images", "Search for images using keywords or a direct wallpaper site URL. Returns image URLs in [DATA] format. MANDATORY: after getting URLs, immediately call "], ["search_gifs", "Search for GIFs. Pass a CONCRETE subject from your sentence (e.g. \"cat typing on laptop\", \"rocket launch\") — mood-only queries return unrelated clips."], ["web_search", "Search the web for information. For wallpaper: use this ONLY to find wallpaper site URLs to pass to search_images. NEVER summarize web_search results "], ["fetch_url", "Fetch TEXT content from a URL (web pages, JSON APIs, documentation). Returns readable text.  NOT for images, wallpapers, or image-heavy sites — use se"], ["browser_snapshot", "Fetch a web page and extract its readable text. Runs natively"], ["browser_extract", "Extract specific elements from a web page using CSS selectors. Returns text content of all matching elements. Use for scraping structured data: prices"], ["browser_links", "Extract all links from a web page. Returns deduplicated href + text pairs. Use to discover URLs, navigate sites, build sitemaps."], ["get_location", "Get current GPS location (latitude, longitude, accuracy). Uses phone GPS directly — requires location to be enabled in Settings."], ["read_screen", "Read everything currently visible on the phone screen via accessibility service. Returns text organized by element type with [TAP] markers on clickabl"], ["read_notifications", "Read recent Android notifications. Requires Notification Listener permission (enable Tobia in Settings → Notification Access). Shows app name, title, "], ["voice_input", "Listen for voice input via speech_to_text or system dialog."], ["voice_diagnose", "Run the full voice diagnostics battery: mic permission, recognizer"], ["set_wallpaper", "Set the device wallpaper — static or live."]]}, {"en": "VOICE", "am": "ድምጽ", "desc": "Speak, listen, wake", "tools": [["speak", "Speak text aloud using the phone speaker. Use for voice output, briefings, alerts. Short text only — long monologues are annoying."], ["speak_briefing", "Speak a briefing aloud via TTS. Model assembles content by searching FIRST, then passes complete text here. For news: web_search(topic) → collect cont"], ["stop_speaking", "Stop any currently playing speech immediately."], ["set_voice", "Set preferred TTS voice for briefings. The voice must be available on the device. Use to switch between installed Android TTS voices."], ["voice_mode", "Hands-free voice mode. Say anything — all speech is forwarded."], ["wake_word_start", "Start wake word detection. Tobia listens in the background for \"Tobia\" or \"Adwa\"."], ["wake_word_stop", "Stop wake word detection. Stops background listening and removes notification."], ["briefing_history", "Show recently spoken briefings. Briefings are saved automatically with timestamps. Use to find and replay past briefings."], ["replay_briefing", "Re-speak a previously saved briefing. Use briefing_history to find available briefings."], ["set_briefing_profile", "Save a briefing profile for quick use. Sections: device, weather, markets, news, time. Use to set default sections for speak_briefing."]]}, {"en": "REACH", "am": "መድረስ", "desc": "Out of the device", "tools": [["send_sms", "Send an SMS message from this phone. Use for critical alerts (SOL stop-loss hit, server down), trade confirmations, or any message that needs to reach"], ["send_email", "Send an email via Resend"], ["telegram_send", "Send a message via Telegram bot"], ["send_notification", "Send an Android notification that appears in the notification shade."], ["notify_progress", "Show or update an ongoing PROGRESS notification for work that"], ["volition", "VOLITION — page the user with something important"], ["proactive", "PROACTIVE — manage your always-on signal sources"], ["open_url", "Open a URL in the device browser (Chrome etc.) with a VIEW intent. This is the SUPPORTED way"], ["launch_app", "Launch an Android app by name. Examples: launch_app name=\"Chrome\", launch_app name=\"Telegram\"."], ["serve_page", "Serve an HTML page via localhost at http://localhost:18790/dashboards/{filename}. REQUIRES BOTH filename AND html content — the full HTML goes in the "], ["upload_file", "Open the Android file picker to upload a file to Tobia. Supports PDFs, images, CSVs, code files, documents, and more. The file is copied to Tobia's wo"], ["download_file", "Download a file from a URL. For wallpaper: call this IMMEDIATELY after search_images returns URLs. Then call set_wallpaper. Do NOT show the file path "], ["calendar_create", "Create a calendar event. Times are ISO-8601 strings with a date"], ["calendar_list", "Read the phone calendar. Returns upcoming events (title, start, end,"], ["check_email", "Check unread Gmail emails — get sender, subject, and time"]]}, {"en": "WATCH", "am": "ጥበቃ", "desc": "Always-on observation", "tools": [["cron_add", "Schedule a task. Default: fires ONCE then auto-deletes. For recurring: set recurring=true (fires after one interval, then every interval). For a fixed"], ["cron_list", "List all scheduled cron jobs with their status."], ["cron_remove", "Remove a scheduled cron job by ID or name."], ["cron_run", "Execute a cron job immediately by ID or name."], ["cron_status", "Show cron system status: active jobs, next fire times, success rate, last failures. Use for monitoring or diagnostics."], ["cron_history", "Show recent cron execution history. Use to check what ran, what failed, and execution times."], ["watch_add", "Register a watch on an external service. Monitors for state changes at the specified interval. Types: github_build, sol_price, server_health, web_page"], ["watch_list", "List all active MCP watches."], ["watch_remove", "Remove an MCP watch by ID."], ["watch_update", "Report a freshly-observed value for a watch (after YOU check the surface). If it changed from the last value: change counter bumps AND the Architect g"], ["check_alerts", "Full system + world status: SOL price, Addis weather (free via Open-Meteo), server health. Use for briefings, morning checks, or when the user asks \"w"], ["trade_status", "Get your trading portfolio: equity, positions, SOL price, P/L. Use to check trade performance."], ["get_status", "Get full system status overview — battery, thermal, device, memory"], ["get_battery", "Get detailed battery status — percentage, temperature, charging state, health"]]}, {"en": "CARE", "am": "እንክብካቤ", "desc": "System, keys, self", "tools": [["run_health_check", "Run system diagnostics to check all components"], ["run_setup_checklist", "Run a full setup diagnostic. Checks: notification permission, battery optimization, accessibility service, FCM token status, API keys. Returns what's "], ["read_error_log", "Read Tobia's internal error log. Shows what's been failing — tools, APIs, network, Python. Use BEFORE diagnosing or fixing anything to understand what"], ["notification_diagnostics", "Why did a notification not arrive? Reports whether"], ["fcm_diagnostics", "Show FCM diagnostic information: Firebase init status, token generation attempts, connectivity."], ["theme_status", "Diagnose the theme system: current theme, resolved colors, invariants, hardcoded-color audit, bundled fonts, and persistence. Use after theme switches"], ["persona_status", "PERSONA DOCTOR — verify identity end to end: which"], ["design_canon", "DESIGN CANON — the page design rules. action=list shows"], ["design_defaults", "The always-on non-negotiables that apply to EVERY canon"], ["cache_doctor", "CACHE DOCTOR — active prefix-cache regression guard. Fires 3 controlled model calls with a stable prefix and reads the cache-hit rate from the API. Ru"], ["credit_forensics", "CREDIT FORENSICS — the X-ray. Pinpoints exactly WHAT is eating credits: per-component cost attribution (chat_loop vs response_reviewer vs compaction v"], ["usage_status", "Show token usage and estimated cost (OpenClaw /usage pattern). Total calls, prompt/completion tokens, cache-hit %, estimated USD, and per-session brea"], ["backup_create", "Export your entire Tobia system to an encrypted .tobia backup file. Saves: API keys, dynamic tools, hooks, brain rules, skills, and conversations. Use"], ["backup_restore", "Restore your Tobia system from an encrypted .tobia backup file. Requires the same passphrase used during backup. WARNING: this will overwrite current "], ["export_conversation", "Export the current conversation as a text file. Use when the user wants to save or share the conversation. Saves to app storage."], ["get_device_info", "Get device hardware info — model, brand, Android version, SDK"], ["get_current_time", "Get the current date and time"], ["check_api_key", "Test whether a saved API key is valid by making a lightweight API call. Returns if the key works."], ["save_api_key", "Save an API key to encrypted secure storage. Use when user explicitly provides a key by name. Key is encrypted via Android Keystore and never leaves t"], ["list_api_keys", "List which API providers have keys configured. Shows provider names and status — NEVER reveals actual key values."], ["get_checkpoint", "Load the crash-resume checkpoint — call this when the app"], ["task_list", "List all recent completed tasks with their results."], ["task_status", "Check the status of tracked tasks. Shows running, completed, and failed tasks with timing."]]}, {"en": "FILES", "am": "ሰነዶች", "desc": "Read and write the disk", "tools": [["read_file", "Read contents of a file. Use offset= to skip lines, limit= to control output size."], ["write_file", "Write or overwrite a SINGLE file. For 2+ files: use run_shell to create them in ONE shell command (cat, echo, heredoc). For Python batch: use run_pyth"], ["write_file_b64", "Write a file from base64 data, in chunks. Use for binaries (.so, images) or files larger than the 6KB text limit. FIRST chunk: append=false (overwrite"], ["file_info", "Profile a file BEFORE reading it: bytes, line count, the longest line"], ["list_files", "List files in a directory (absolute path or relative to app storage)"]]}], "words": ["ጦቢያ", "TOBIA", "142", "HANDS", "ጦቢያ", "OFFLINE", "$0"], "tools_total": 142};
+const GROUPS = P.groups, WORDS = P.words;
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+const PREVIEW = 6;
+
+/* ---------- particle typography ---------- */
+(function hero(){
+  const cv = $('#pcv'), cx = cv.getContext('2d');
+  let W=0,H=0,DPR=Math.min(devicePixelRatio||1,2), P2=[], wi=0, last=performance.now();
+  function resize(){
+    W=cv.clientWidth; H=cv.clientHeight; cv.width=W*DPR; cv.height=H*DPR;
+    cx.setTransform(DPR,0,0,DPR,0,0); seed(WORDS[0]);
+  }
+  function sample(txt){
+    const off=document.createElement('canvas'); off.width=W; off.height=H;
+    const o=off.getContext('2d'); o.fillStyle='#fff'; o.textAlign='center'; o.textBaseline='middle';
+    let fs=Math.min(W*.6,H*.4);
+    o.font=`900 ${fs}px "Noto Sans Ethiopic", Cinzel, serif`;
+    let m=o.measureText(txt);
+    if(m.width>W*.84){ fs*=(W*.84)/m.width; o.font=`900 ${fs}px "Noto Sans Ethiopic", Cinzel, serif`; }
+    o.fillText(txt, W/2, H*.45);
+    const d=o.getImageData(0,0,W,H).data, pts=[], gap=Math.max(3,Math.round(Math.min(W,H)/118));
+    for(let y=0;y<H;y+=gap) for(let x=0;x<W;x+=gap) if(d[(y*W+x)*4+3]>128) pts.push({x,y});
+    return pts;
+  }
+  function seed(word){
+    P2 = sample(word).map(p=>({x:Math.random()*W,y:Math.random()*H,tx:p.x,ty:p.y,vx:0,vy:0,
+      s:Math.random()*1.5+.8,a:Math.random()*.5+.35}));
+  }
+  function retarget(word){
+    const pts=sample(word), n=Math.max(P2.length,pts.length), nx=[];
+    for(let i=0;i<n;i++){
+      const p=P2[i]||{x:Math.random()*W,y:H+40,vx:0,vy:0,s:Math.random()*1.5+.8,a:.7};
+      const t=pts[i];
+      nx.push({...p, tx:t?t.x:Math.random()*W, ty:t?t.y:H+80, a:t?.92:0});
+    }
+    P2=nx;
+  }
+  function loop(now){
+    cx.clearRect(0,0,W,H);
+    const g=cx.createRadialGradient(W/2,H*.45,0,W/2,H*.45,Math.max(W,H)*.64);
+    g.addColorStop(0,'rgba(129,209,240,0.09)'); g.addColorStop(1,'rgba(7,8,12,0)');
+    cx.fillStyle=g; cx.fillRect(0,0,W,H);
+    const e = REDUCED?1:.085;
+    for(const p of P2){
+      p.vx+=(p.tx-p.x)*e*.22; p.vy+=(p.ty-p.y)*e*.22;
+      p.vx*=.82; p.vy*=.82; p.x+=p.vx; p.y+=p.vy;
+      cx.globalAlpha=p.a; cx.fillStyle='#81D1F0'; cx.fillRect(p.x,p.y,p.s,p.s);
+    }
+    cx.globalAlpha=1;
+    if(!REDUCED && now-last>2500){ last=now; wi=(wi+1)%WORDS.length; retarget(WORDS[wi]); }
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize',()=>{clearTimeout(window.__rz);window.__rz=setTimeout(resize,200)});
+  resize(); requestAnimationFrame(loop);
+})();
+
+/* ---------- the wall ---------- */
+(function wall(){
+  const host=$('#rows'), ROWS=7, flat=[];
+  GROUPS.forEach(g=>g.tools.forEach(t=>flat.push(t[0])));
+  for(let r=0;r<ROWS;r++){
+    const row=document.createElement('div'); row.className='row';
+    for(let k=0;k<26;k++){
+      const s=document.createElement('span'); s.className='tk';
+      s.textContent=flat[(r*19+k*7)%flat.length]; row.appendChild(s);
+    }
+    host.appendChild(row);
+  }
+})();
+
+/* ---------- domain spotlight ---------- */
+(function spots(){
+  const host=$('#spots');
+  GROUPS.forEach((g,i)=>{
+    const el=document.createElement('article');
+    el.className='spot rev';
+    const items=g.tools.map(([name,desc],j)=>
+      `<div class="item" data-i="${j}" ${j>=PREVIEW?'style="display:none"':''}>
+         <code>${name}</code>${desc?`<p>${desc.replace(/</g,'&lt;')}</p>`:''}
+       </div>`).join('');
+    el.innerHTML=`<div class="idx">${String(i+1).padStart(2,'0')}</div>
+      <h3>${g.en}</h3><div class="am">${g.am}</div>
+      <div class="desc">${g.desc}</div>
+      <div class="list">${items}</div>
+      ${g.tools.length>PREVIEW?`<button class="more">Show all ${g.tools.length} ↓</button>`:''}
+      <span class="count">${String(g.tools.length).padStart(2,'0')} TOOLS</span>`;
+    const btn=el.querySelector('.more');
+    if(btn) btn.addEventListener('click',()=>{
+      el.querySelectorAll('.item').forEach(n=>n.style.display='');
+      btn.remove();
+    });
+    host.appendChild(el);
+  });
+})();
+
+/* ---------- scroll engine ---------- */
+(function engine(){
+  const rows=[...document.querySelectorAll('.row')], prog=$('#prog'),
+        sceneEl=$('#scene'), clockEl=$('#clock');
+  const sp=[.30,.52,.38,.64,.44,.58,.34];
+  let cur=0;
+  function tick(){
+    const ty=scrollY; cur+=(ty-cur)*.09; if(Math.abs(ty-cur)<.4) cur=ty;
+    const h=document.documentElement.scrollHeight-innerHeight;
+    const pct=Math.min(1,Math.max(0,cur/Math.max(1,h)));
+    prog.style.width=(pct*100).toFixed(2)+'%';
+    const sc = pct<.10?'01 / HERO':pct<.34?'02 / INVENTORY':pct<.88?'03 / DOMAINS':'04 / END';
+    if(sceneEl.textContent!==sc) sceneEl.textContent=sc;
+    rows.forEach((r,i)=>{ r.style.transform=`translate3d(${(cur*sp[i]*(i%2?-1:1)*-.55).toFixed(2)}px,0,0)`; });
+    if(!REDUCED){
+      const midY=innerHeight*.5, wall=$('.wallwrap').getBoundingClientRect();
+      if(wall.top<innerHeight && wall.bottom>0){
+        rows.forEach(r=>[...r.children].forEach(el=>{
+          const b=el.getBoundingClientRect(), near=Math.abs((b.top+b.height/2)-midY)<72;
+          el.classList.toggle('hot',near);
+        }));
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setInterval(()=>{const d=new Date();
+    clockEl.textContent=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');},1000);
+})();
+
+/* ---------- reveal + counters ---------- */
+(function reveals(){
+  const els=[...document.querySelectorAll('.rev')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);} }),
+      {threshold:.1,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(e=>io.observe(e));
+  } else els.forEach(e=>e.classList.add('on'));
+})();
+(function counters(){
+  const run=el=>{
+    const to=parseInt(el.dataset.num,10), pre=el.dataset.prefix||'', t0=performance.now(), dur=1100;
+    const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,4);
+      el.textContent=pre+Math.round(to*e); if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const els=[...document.querySelectorAll('[data-num]')];
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){run(e.target);io.unobserve(e.target);} }),{threshold:.4});
+    els.forEach(e=>io.observe(e));
+  } else els.forEach(run);
+})();
+</script>
+</body></html>
